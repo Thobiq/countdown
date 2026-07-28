@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Merameda</title>
+    <style>
+        /* Reset margin & padding dasar */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Latar belakang halaman */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #ffffff;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        /* Kontainer Utama (Kartu) */
+        .card {
+            width: 480px;
+            border: 2px solid #452917; /* Warna cokelat gelap */
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        /* --- Bagian Atas (Header & Logo) --- */
+        .card-header {
+            background-color: #ffffff;
+            padding: 30px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .logo-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-placeholder img {
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            object-fit: contain;
+        }
+
+        .header-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: #452917;
+        }
+
+        .kkn-text {
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: #8f6e4a;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .title-text {
+            font-size: 34px;
+            font-weight: bold;
+            line-height: 1;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .subtitle-text {
+            font-size: 7px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            background-color: #00A63E;
+            color: white;
+            padding: 3px 8px;
+            text-align: center;
+            position: relative;
+            align-self: flex-start;
+        }
+        
+        /* Membuat efek pita (ribbon) pada subtitle */
+        .subtitle-text::before,
+        .subtitle-text::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 8px;
+            background-color: #ffffff;
+        }
+        .subtitle-text::before {
+            left: -4px;
+            transform: skew(-25deg);
+        }
+        .subtitle-text::after {
+            right: -4px;
+            transform: skew(25deg);
+        }
+
+        /* --- Bagian Bawah (Countdown) --- */
+        .card-body {
+            background-color: #00A63E; /* Cokelat gelap sesuai gambar */
+            padding: 35px 40px;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .coming-soon {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .timer-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            font-size: 56px; /* Angka besar */
+            font-weight: bold;
+        }
+
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 75px;
+        }
+
+        .time-unit .number {
+            line-height: 1;
+            letter-spacing: 2px;
+        }
+
+        .time-unit .label {
+            font-size: 15px;
+            margin-top: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .colon {
+            line-height: 0.9;
+            margin: 0 2px;
+        }
+
+        .launch-date {
+            background-color: #ffffff;
+            color: #007406;
+            padding: 10px 15px;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- Bagian Putih (Header) -->
+        <div class="card-header">
+            <div class="logo-placeholder">
+                <img src="logo-mengeruda-text-web.png" alt="Logo KKN" class="logo-img">
+            </div>
+        </div>
+
+        <!-- Bagian Cokelat (Countdown) -->
+        <div class="card-body">
+            <div class="coming-soon">Under Maintenance</div>
+            <div class="timer-container">
+                <div class="time-unit">
+                    <span class="number" id="days">00</span>
+                    <span class="label">Hari</span>
+                </div>
+                <span class="colon">:</span>
+                <div class="time-unit">
+                    <span class="number" id="hours">00</span>
+                    <span class="label">Jam</span>
+                </div>
+                <span class="colon">:</span>
+                <div class="time-unit">
+                    <span class="number" id="minutes">00</span>
+                    <span class="label">Menit</span>
+                </div>
+                <span class="colon">:</span>
+                <div class="time-unit">
+                    <span class="number" id="seconds">00</span>
+                    <span class="label">Detik</span>
+                </div>
+            </div>
+            <div class="launch-date">
+                Selesai Perbaikan tangal 30 July 2026
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Logika Countdown -->
+    <script>
+        // Mengatur tanggal target: 22 Juli 2026 pukul 00:00:00
+        const launchDate = new Date("July 31, 2026 00:00:00").getTime();
+
+        // Memperbarui hitungan mundur setiap 1 detik
+        const countdownInterval = setInterval(function() {
+            // Dapatkan waktu saat ini
+            const now = new Date().getTime();
+            
+            // Temukan jarak antara sekarang dan tanggal peluncuran
+            const distance = launchDate - now;
+
+            // Jika hitungan mundur selesai, hentikan dan atur ke 00
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById("days").innerHTML = "00";
+                document.getElementById("hours").innerHTML = "00";
+                document.getElementById("minutes").innerHTML = "00";
+                document.getElementById("seconds").innerHTML = "00";
+                return;
+            }
+
+            // Kalkulasi matematika untuk hari, jam, menit, detik
+            let days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            let hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Menambahkan angka '0' di depan jika angka kurang dari 10 (contoh: 09, 08)
+            days = days < 10 ? "0" + days : days;
+            hours = hours < 10 ? "0" + hours : hours;
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+
+            // Menampilkan hasil pada elemen dengan id yang sesuai
+            document.getElementById("days").innerHTML = days;
+            document.getElementById("hours").innerHTML = hours;
+            document.getElementById("minutes").innerHTML = minutes;
+            document.getElementById("seconds").innerHTML = seconds;
+            
+        }, 1000);
+    </script>
+</body>
+</html>
